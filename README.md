@@ -12,6 +12,10 @@ npm start
 
 Open [http://127.0.0.1:3000](http://127.0.0.1:3000). The local account and portfolio data are stored in `data/db.json`. Back up that file to preserve local data.
 
+## Install as an app
+
+Finspire is a progressive web app. Open it over HTTPS (the Render URL) or on `localhost`, then use the browser's **Install app** option. On iPhone or iPad, open the site in Safari, tap **Share**, then **Add to Home Screen**. The service worker caches only the static app shell and an offline page; sign-in and portfolio data require an internet connection and are never cached by the service worker.
+
 ## Deploy with Render and Supabase
 
 1. Create a Supabase project and run [`supabase/schema.sql`](supabase/schema.sql) and [`supabase/storage.sql`](supabase/storage.sql) in its SQL Editor. The schema includes the recovery email column and assigns `sushycom@gmail.com` to existing accounts without an email. To migrate an already-running project, run [`supabase/email-password-reset.sql`](supabase/email-password-reset.sql) before deploying the new server code. The storage script creates a private bucket for insurance PDFs.
