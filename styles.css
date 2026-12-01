@@ -254,6 +254,36 @@
   align-self: flex-end;
 }
 
+/* Keep dashboard tile labels readable at narrow widths. */
+.stat-card { min-width: 0; min-height: 122px; }
+.stat-top { min-width: 0; align-items: flex-start; gap: 8px; }
+.stat-label { flex: 1 1 auto; min-width: 0; line-height: 1.4; overflow-wrap: anywhere; }
+.stat-icon { flex: 0 0 24px; }
+.stat-value { max-width: 100%; font-size: clamp(14px, 1.8vw, 24px); line-height: 1.25; }
+.stat-foot { flex-wrap: wrap; min-width: 0; line-height: 1.35; row-gap: 3px; }
+.stat-foot > span { min-width: 0; overflow-wrap: anywhere; }
+.investment-stat-grid .stat-card[data-asset-type] { min-height: 112px; }
+
+.top-logout-button {
+  display: none; align-items: center; justify-content: center; gap: 7px;
+  min-height: 36px; padding: 0 10px; border: 1px solid #e8ece4; border-radius: 8px;
+  background: #fff; color: #65715f; font-size: 11px; font-weight: 600;
+}
+.top-logout-button:hover { background: #f7f9f3; color: #3f5639; }
+.top-logout-button svg { width: 16px; height: 16px; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 720px) {
+  .top-actions { gap: 8px; }
+  .top-logout-button { display: inline-flex; }
+  .top-logout-button { width: 36px; min-width: 36px; padding: 0; }
+  .top-logout-button span { display: none; }
+  .main-stat-grid .stat-card { min-height: 116px; }
+  .investment-stat-grid .stat-card[data-asset-type] { min-height: 112px; padding: 12px; }
+  .stat-value { font-size: clamp(14px, 4vw, 19px); }
+  .main-stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  .main-stat-grid .stat-card { min-height: 126px; padding: 14px; }
+  .main-stat-grid .stat-foot { display: grid; gap: 3px; }
+}
+
 .export-icon-button {
   position: relative;
   width: 38px;
@@ -324,6 +354,17 @@
 .notification-button.has-notifications { color: #b65343; border-color: #f0d5cf; }
 .notification-button.has-notifications svg { animation: notification-blink 1s steps(2, start) infinite; }
 .notification-button > span { position: absolute; top: -5px; right: -5px; min-width: 16px; height: 16px; padding: 0 4px; border: 2px solid #fff; border-radius: 9px; background: #bd6657; color: #fff; font: 700 8px/12px var(--mono); text-align: center; }
+.install-app-button[hidden] { display: none; }
+.table-scroll { overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; }
+button, a { touch-action: manipulation; }
+@supports (padding: max(0px)) {
+  @media (max-width: 720px) {
+    .topbar { padding-left: max(17px, env(safe-area-inset-left)); padding-right: max(17px, env(safe-area-inset-right)); }
+    .sidebar { padding-top: max(13px, env(safe-area-inset-top)); padding-left: max(16px, env(safe-area-inset-left)); padding-right: max(16px, env(safe-area-inset-right)); }
+    .page-wrap { padding-bottom: max(15px, env(safe-area-inset-bottom)); }
+    .modal-backdrop { padding-top: max(20px, env(safe-area-inset-top)); padding-bottom: max(20px, env(safe-area-inset-bottom)); }
+  }
+}
 .notification-popover { position: absolute; z-index: 10; top: calc(100% + 9px); right: 0; width: min(300px, calc(100vw - 30px)); padding: 14px; border: 1px solid #e6eae1; border-radius: 9px; background: #fff; box-shadow: 0 10px 28px #20271e1c; color: #465141; }
 .notification-popover[hidden] { display: none; }
 .notification-popover > strong { display: block; margin-bottom: 8px; font: 700 12px var(--display); }
@@ -338,6 +379,23 @@
 .policy-document-current { display: inline-block; margin-top: 7px; }
 .policy-document-current:hover, .policy-document-link:hover { text-decoration: underline; }
 @keyframes notification-blink { 50% { opacity: .3; } }
+
+@media (max-width: 720px) {
+  #dashboard .main-stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  #dashboard .main-stat-grid #insurance-stat { grid-row: auto; }
+  #dashboard .main-stat-grid .stat-card { min-height: 126px; padding: 14px; }
+  #dashboard .main-stat-grid .stat-foot { display: grid; gap: 3px; }
+  .page-heading > .heading-actions > .btn.btn-primary {
+    width: 40px; min-width: 40px; height: 40px; padding: 0;
+    position: relative; display: inline-grid; place-items: center; font-size: 0;
+  }
+  .page-heading > .heading-actions > .btn.btn-primary .plus { display: none; }
+  .page-heading > .heading-actions > .btn.btn-primary::after {
+    content: '+'; position: absolute; left: 50%; top: 50%;
+    transform: translate(-50%, -52%); font: 24px/1 Arial, sans-serif;
+  }
+  .top-actions .local-badge { display: none; }
+}
 
 .auth-card form label[hidden],
 .auth-card form button[hidden] {
