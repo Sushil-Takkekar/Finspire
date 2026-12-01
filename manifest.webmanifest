@@ -1,0 +1,19 @@
+{
+  "id": "/",
+  "name": "Finspire — Investment tracker",
+  "short_name": "Finspire",
+  "description": "A private view of your investments, insurance, and loans.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f6f7f2",
+  "theme_color": "#f6f7f2",
+  "icons": [
+    {
+      "src": "/icons/finspire.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
