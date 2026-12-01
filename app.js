@@ -21,6 +21,47 @@ async function api(path, options = {}) {
   return data;
 }
 function showToast(message) { const toast = $('#toast'); toast.textContent = message; toast.classList.add('show'); clearTimeout(showToast.timer); showToast.timer = setTimeout(() => toast.classList.remove('show'), 2800); }
+
+// PWA installation: cache only the static app shell; account data stays on the network.
+let deferredInstallPrompt = null;
+const installAppButton = $('#install-app');
+const standaloneDisplay = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+const iosDevice = /iphone|ipad|ipod/i.test(navigator.userAgent) && !standaloneDisplay;
+function fitDashboardTiles() {
+  const grid = $('.main-stat-grid');
+  if (!grid) return;
+  if (window.matchMedia('(max-width: 720px)').matches) grid.style.gridTemplateColumns = 'repeat(2, minmax(0, 1fr))';
+  else grid.style.removeProperty('grid-template-columns');
+}
+fitDashboardTiles();
+window.addEventListener('resize', fitDashboardTiles);
+
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('/service-worker.js').catch(() => {}));
+}
+
+window.addEventListener('beforeinstallprompt', event => {
+  event.preventDefault();
+  deferredInstallPrompt = event;
+  if (installAppButton) installAppButton.hidden = false;
+});
+
+if (installAppButton && iosDevice) installAppButton.hidden = false;
+installAppButton?.addEventListener('click', async () => {
+  if (!deferredInstallPrompt) {
+    if (iosDevice) showToast('To install, tap Share, then “Add to Home Screen”.');
+    return;
+  }
+  deferredInstallPrompt.prompt();
+  await deferredInstallPrompt.userChoice;
+  deferredInstallPrompt = null;
+  installAppButton.hidden = true;
+});
+
+window.addEventListener('appinstalled', () => {
+  if (installAppButton) installAppButton.hidden = true;
+  showToast('Finspire installed.');
+});
 let dashboardValuesVisible = false;
 function setDashboardValuesVisible(visible) {
   dashboardValuesVisible = visible;
@@ -90,6 +131,7 @@ $('#auth-form').addEventListener('submit', async e => {
   finally { button.disabled = false; }
 });
 $('#logout-button').addEventListener('click', async () => { try { await api('/api/logout', { method: 'POST', body: '{}' }); } finally { user = null; holdings = []; insurancePolicies = []; loans = []; openAuth(); } });
+$('#logout-top-button').addEventListener('click', () => $('#logout-button').click());
 function hasMutualFunds() { return holdings.some(item => item.type === 'mf'); }
 function hasEpf() { return holdings.some(item => item.type === 'epf'); }
 function portfolioRefreshAvailable() { return hasMutualFunds() || hasEpf() || loans.length > 0; }
